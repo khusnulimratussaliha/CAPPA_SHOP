@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dasbor Admin — Cappa Shop</title>
+  <meta name="description" content="Dasbor demonstrasi untuk mengelola katalog dan kabar Cappa Shop.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-image" viewBox="0 0 24 24">
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="m5.5 16 4-4.2 3.2 3.2 2.4-2.4 3.4 3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle cx="9" cy="9" r="1.2" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <div class="storage-banner" id="admin-storage-banner" role="alert" hidden>
+    <div class="container">
+      <strong>Mode sementara.</strong>
+      <span id="admin-storage-text">Penyimpanan lokal tidak tersedia. Perubahan hanya berlaku selama halaman ini terbuka.</span>
+    </div>
+  </div>
+
+  <!-- ================= LOGIN ================= -->
+  <section class="login-page" id="login-view" aria-labelledby="login-title">
+    <div class="login-card">
+      <div class="login-brand">
+        <a class="brand" href="index.html" aria-label="Cappa Shop — kembali ke situs">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3.2 20.8 12 12 20.8 3.2 12 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 7.4 16.6 12 12 16.6 7.4 12 12 7.4Z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand-text">Cappa <em>Shop</em></span>
+        </a>
+      </div>
+
+      <h1 id="login-title">Masuk ke Dasbor</h1>
+      <p class="login-sub">Kelola katalog produk dan kabar Cappa Shop.</p>
+
+      <div class="login-notice">
+        <strong>Mode demonstrasi — bukan keamanan produksi</strong>
+        Login ini hanya untuk demonstrasi dan tidak aman untuk lingkungan produksi. Data produk dan pengaturan disimpan di localStorage browser pada perangkat ini, tidak dibagikan ke perangkat lain.
+      </div>
+
+      <form id="login-form" novalidate>
+        <p class="form-error" id="login-error" hidden></p>
+        <div class="login-field">
+          <label for="login-user">Nama pengguna</label>
+          <input id="login-user" type="text" autocomplete="username" required>
+        </div>
+        <div class="login-field">
+          <label for="login-pass">Kata sandi</label>
+          <input id="login-pass" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Masuk</button>
+      </form>
+
+      <p class="login-hint">Akun demo: <code>admin</code> / <code>cappa2021</code><br><a href="index.html">Kembali ke situs Cappa Shop</a></p>
+    </div>
+  </section>
+
+  <!-- ================= DASHBOARD ================= -->
+  <div class="admin-shell" id="admin-view" hidden>
+    <aside class="admin-sidebar">
+      <a class="brand" href="index.html" aria-label="Cappa Shop — situs publik">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3.2 20.8 12 12 20.8 3.2 12 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 7.4 16.6 12 12 16.6 7.4 12 12 7.4Z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-text">Cappa <em>Shop</em></span>
+      </a>
+
+      <nav class="admin-nav" aria-label="Menu admin">
+        <button type="button" data-view="ringkasan" class="is-active">Ringkasan</button>
+        <button type="button" data-view="produk">Produk</button>
+        <button type="button" data-view="kabar">Kabar</button>
+        <button type="button" data-view="pengaturan">Pengaturan</button>
+      </nav>
+
+      <div class="admin-sidebar-foot">
+        <a href="index.html" target="_blank" rel="noopener">Lihat situs</a>
+        <button class="admin-logout" id="admin-logout" type="button">Keluar</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-head">
+        <div>
+          <h1 id="admin-title">Ringkasan</h1>
+          <p id="admin-sub">Pantau stok dan update terbaru Cappa Shop.</p>
+        </div>
+        <div class="admin-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="add-product-quick">Tambah Produk</button>
+          <a class="btn btn-secondary btn-sm" href="index.html" target="_blank" rel="noopener">Lihat Situs</a>
+        </div>
+      </div>
+
+      <!-- Ringkasan -->
+      <section id="view-ringkasan" aria-labelledby="admin-title">
+        <div class="stats-grid">
+          <div class="stat-card"><span>Total produk</span><strong id="stat-total">0</strong></div>
+          <div class="stat-card is-olive"><span>Tersedia</span><strong id="stat-available">0</strong></div>
+          <div class="stat-card is-terra"><span>Stok habis</span><strong id="stat-soldout">0</strong></div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="admin-panel-head">
+            <h2>Produk terbaru</h2>
+            <button class="btn btn-secondary btn-sm" type="button" data-view="produk">Kelola produk</button>
+          </div>
+          <div id="recent-products"></div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="admin-panel-head">
+            <h2>Kabar terbaru</h2>
+            <button class="btn btn-secondary btn-sm" type="button" data-view="kabar">Kelola kabar</button>
+          </div>
+          <div id="recent-posts"></div>
+        </div>
+      </section>
+
+      <!-- Produk -->
+      <section id="view-produk" hidden aria-labelledby="admin-title">
+        <div class="admin-panel">
+          <div class="admin-panel-head">
+            <div>
+              <h2>Produk</h2>
+              <p>Kelola nama, kategori, harga, ukuran, stok, deskripsi, dan foto.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" type="button" id="add-product">Tambah Produk</button>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th scope="col">Produk</th>
+                  <th scope="col">Kategori</th>
+                  <th scope="col">Harga</th>
+                  <th scope="col">Ukuran</th>
+                  <th scope="col">Stok</th>
+                  <th scope="col">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="product-rows"></tbody>
+            </table>
+          </div>
+          <div class="admin-empty" id="product-empty" hidden>
+            <h3>Belum ada produk</h3>
+            <p>Tambahkan produk pertama untuk mengisi katalog.</p>
+            <button class="btn btn-primary btn-sm" type="button" id="empty-add-product">Tambah Produk</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kabar -->
+      <section id="view-kabar" hidden aria-labelledby="admin-title">
+        <div class="admin-panel">
+          <div class="admin-panel-head">
+            <div>
+              <h2>Kabar</h2>
+              <p>Update model baru, restock, dan tips persiapan pernikahan.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" type="button" id="add-post">Tambah Kabar</button>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th scope="col">Judul</th>
+                  <th scope="col">Tanggal</th>
+                  <th scope="col">Kutipan</th>
+                  <th scope="col">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="post-rows"></tbody>
+            </table>
+          </div>
+          <div class="admin-empty" id="post-empty" hidden>
+            <span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><use href="#icon-image"></use></svg></span>
+            <h3>Belum ada kabar</h3>
+            <p>Tulis update pertama untuk pelanggan.</p>
+            <button class="btn btn-primary btn-sm" type="button" id="empty-add-post">Tambah Kabar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pengaturan -->
+      <section id="view-pengaturan" hidden aria-labelledby="admin-title">
+        <div class="admin-panel settings-panel">
+          <h2>Pengaturan toko</h2>
+          <p style="font-size:14px;color:var(--ink-soft);">Nomor WhatsApp dipakai untuk tombol "Pesan via WhatsApp" dan checkout keranjang di situs publik.</p>
+          <div class="settings-note">Gunakan format internasional tanpa tanda +, misalnya 6281234567890. Pengaturan tersimpan di localStorage perangkat ini.</div>
+          <form class="admin-form" id="settings-form" novalidate>
+            <div class="form-field">
+              <label for="wa-number">Nomor WhatsApp</label>
+              <input id="wa-number" type="tel" inputmode="tel" placeholder="6281234567890" autocomplete="off">
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary btn-sm" type="submit">Simpan Pengaturan</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-panel danger-zone">
+          <h2>Reset data</h2>
+          <p style="font-size:13.5px;color:var(--ink-soft);">Kembalikan produk, kabar, dan pengaturan ke data contoh awal. Keranjang belanja juga akan dikosongkan.</p>
+          <button class="btn btn-secondary btn-sm" type="button" id="reset-store">Kembalikan ke data contoh</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= PRODUCT FORM ================= -->
+  <dialog class="sheet admin-dialog" id="product-form-dialog" aria-labelledby="product-form-title">
+    <div class="sheet-inner">
+      <button class="icon-button sheet-close" type="button" data-close-dialog aria-label="Tutup form produk">×</button>
+      <h2 id="product-form-title">Tambah Produk</h2>
+      <p class="dialog-sub">Foto diubah ukurannya menjadi sekitar 640 px di browser sebelum disimpan.</p>
+
+      <form class="admin-form" id="product-form" novalidate>
+        <input type="hidden" id="product-id">
+        <div class="form-grid">
+          <div class="form-field form-field-full">
+            <label for="p-name">Nama produk</label>
+            <input id="p-name" type="text" maxlength="80" required>
+          </div>
+          <div class="form-field">
+            <label for="p-category">Kategori</label>
+            <select id="p-category">
+              <option value="ceppa">Ceppa</option>
+              <option value="selendang-pria">Selendang Pria</option>
+              <option value="selendang-wanita">Selendang Wanita</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="p-price">Harga (Rp)</label>
+            <input id="p-price" type="number" min="0" step="500" required>
+          </div>
+          <div class="form-field">
+            <label for="p-sizes">Ukuran (pisahkan dengan koma)</label>
+            <input id="p-sizes" type="text" placeholder="Besar, Sedang, Kecil">
+            <small>Kosongkan jika hanya satu ukuran.</small>
+          </div>
+          <div class="form-field">
+            <label for="p-stock">Stok</label>
+            <input id="p-stock" type="number" min="0" step="1" placeholder="Kosong = tersedia">
+            <small>Kosong = tersedia. 0 = stok habis.</small>
+          </div>
+          <div class="form-field form-field-full">
+            <label for="p-desc">Deskripsi</label>
+            <textarea id="p-desc" required></textarea>
+          </div>
+          <div class="form-field form-field-full">
+            <label for="p-photo">Foto produk</label>
+            <div class="upload-field">
+              <img class="upload-preview" id="p-preview" alt="Pratinjau foto produk" src="assets/img/placeholder.svg" width="96" height="96">
+              <div class="upload-controls">
+                <input id="p-photo" type="file" accept="image/*">
+                <span class="upload-note">JPG/PNG, akan diubah menjadi JPEG ~640 px.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-sm" type="submit">Simpan Produk</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-close-dialog>Batal</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ================= POST FORM ================= -->
+  <dialog class="sheet admin-dialog" id="post-form-dialog" aria-labelledby="post-form-title">
+    <div class="sheet-inner">
+      <button class="icon-button sheet-close" type="button" data-close-dialog aria-label="Tutup form kabar">×</button>
+      <h2 id="post-form-title">Tambah Kabar</h2>
+      <p class="dialog-sub">Kabar ditampilkan sebagai kartu di halaman publik.</p>
+
+      <form class="admin-form" id="post-form" novalidate>
+        <input type="hidden" id="post-id">
+        <div class="form-grid">
+          <div class="form-field form-field-full">
+            <label for="k-title">Judul</label>
+            <input id="k-title" type="text" maxlength="100" required>
+          </div>
+          <div class="form-field">
+            <label for="k-date">Tanggal</label>
+            <input id="k-date" type="date" required>
+          </div>
+          <div class="form-field form-field-full">
+            <label for="k-excerpt">Kutipan singkat</label>
+            <input id="k-excerpt" type="text" maxlength="160">
+          </div>
+          <div class="form-field form-field-full">
+            <label for="k-content">Isi</label>
+            <textarea id="k-content" required></textarea>
+            <small>Pisahkan paragraf dengan baris kosong.</small>
+          </div>
+          <div class="form-field form-field-full">
+            <label for="k-photo">Gambar (opsional)</label>
+            <div class="upload-field">
+              <img class="upload-preview" id="k-preview" alt="Pratinjau gambar kabar" src="assets/img/placeholder.svg" width="96" height="96">
+              <div class="upload-controls">
+                <input id="k-photo" type="file" accept="image/*">
+                <span class="upload-note">JPG/PNG, akan diubah menjadi JPEG ~640 px.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-sm" type="submit">Simpan Kabar</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-close-dialog>Batal</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

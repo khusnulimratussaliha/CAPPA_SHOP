@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cappa Shop — Perhiasan Pengantin Bugis-Makassar</title>
+  <meta name="description" content="Ceppa dan selendang pengantin Bugis-Makassar sejak 2021. Katalog lengkap dengan harga, ukuran, dan stok terbaru. Pesan sekali jalan melalui WhatsApp.">
+  <meta property="og:title" content="Cappa Shop — Perhiasan Pengantin Bugis-Makassar">
+  <meta property="og:description" content="Ceppa dan selendang pengantin dengan harga, ukuran, dan stok terbaru. Pesan dalam satu pesan WhatsApp.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <!-- Decorative motion layer: CSS ornaments always present, Three.js canvas enhances when supported -->
+  <div class="motion-layer" aria-hidden="true">
+    <canvas id="motion-canvas"></canvas>
+    <div class="ornament ornament-a"></div>
+    <div class="ornament ornament-b"></div>
+    <div class="ornament ornament-c"></div>
+  </div>
+
+  <!-- Shared SVG icon sprite -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-bag" viewBox="0 0 24 24">
+      <path d="M5 8h14l-1.2 11.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M8.6 8V6.4a3.4 3.4 0 0 1 6.8 0V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="m15.6 15.6 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M4 7.2h16M4 12h16M4 16.8h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-chat" viewBox="0 0 24 24">
+      <path d="M20 11.4a7.4 7.4 0 0 1-8 7.3 9.6 9.6 0 0 1-3.2-.7L4 20l1-4.3a7.2 7.2 0 0 1-1-4.3 7.4 7.4 0 0 1 8-7.3 7.4 7.4 0 0 1 8 7.3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-diamond" viewBox="0 0 24 24">
+      <path d="M12 3.2 20.8 12 12 20.8 3.2 12 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M12 7.4 16.6 12 12 16.6 7.4 12 12 7.4Z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24">
+      <circle cx="9" cy="9" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M3.6 19.2c.5-3 2.7-4.8 5.4-4.8s4.9 1.8 5.4 4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M15.4 6.6a3 3 0 0 1 0 5.6M17 14.6c2.1.3 3.5 1.9 3.9 4.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5.5 12.5 4.2 4.2 8.8-9.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15m-5.6-5.4L19 12l-5.6 5.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-image" viewBox="0 0 24 24">
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="m5.5 16 4-4.2 3.2 3.2 2.4-2.4 3.4 3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle cx="9" cy="9" r="1.2" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <!-- Storage warning (shown only when localStorage is unavailable) -->
+  <div class="storage-banner" id="storage-banner" role="alert" hidden>
+    <div class="container">
+      <strong>Mode sementara.</strong>
+      <span id="storage-banner-text">Penyimpanan lokal tidak tersedia, sehingga keranjang dan perubahan hanya berlaku selama halaman ini terbuka.</span>
+    </div>
+  </div>
+
+  <header class="site-header" id="atas">
+    <div class="container header-inner">
+      <a class="brand" href="#atas" aria-label="Cappa Shop — kembali ke beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26"><use href="#icon-diamond"></use></svg>
+        </span>
+        <span class="brand-text">Cappa <em>Shop</em></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+        <a href="#katalog">Katalog</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#kabar">Kabar</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-button" id="cart-open" type="button" aria-label="Buka keranjang belanja">
+          <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><use href="#icon-bag"></use></svg>
+          <span class="cart-count" id="cart-count" aria-hidden="true" hidden>0</span>
+          <span class="sr-only" id="cart-count-text">0 barang di keranjang</span>
+        </button>
+        <a class="btn btn-primary btn-cta" id="wa-cta" href="#katalog">Pesan via WhatsApp</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><use href="#icon-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="konten">
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Perhiasan pengantin Bugis-Makassar</p>
+          <h1 id="hero-title">Perhiasan pengantin untuk hari yang <em>hanya sekali</em>.</h1>
+          <p class="lead">Ceppa dan selendang pengantin asli, dengan harga, ukuran, dan status stok yang selalu terbaru dalam satu katalog. Pilih produk, masukkan ke keranjang, lalu kirim seluruh pesanan dalam satu pesan WhatsApp.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#katalog">Lihat Katalog</a>
+            <a class="btn btn-secondary" id="hero-wa" href="#katalog">Tanya via WhatsApp</a>
+          </div>
+          <ul class="hero-points" aria-label="Ringkasan Cappa Shop">
+            <li>Sejak 2021</li>
+            <li>Berlokasi di DKS</li>
+            <li>14 produk siap dipesan</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-label="Foto produk unggulan">
+          <figure class="hero-card hero-card-main">
+            <img src="assets/img/products/ceppa-1.jpg" alt="Ceppa Lagoga, mahkota emas dengan filigri bunga dan motif belah ketupat" width="640" height="640" fetchpriority="high">
+            <figcaption class="hero-tag">
+              <span>Ceppa Lagoga</span>
+              <strong>Rp 42.000</strong>
+            </figcaption>
+          </figure>
+          <figure class="hero-card hero-card-small">
+            <img src="assets/img/products/selendang-wanita-1.jpg" alt="Selendang Wanita Sutra Krem dengan bordir emas" width="640" height="640" loading="lazy">
+          </figure>
+          <p class="hero-stamp"><span class="stamp-dot" aria-hidden="true"></span>Motif belah ketupat, dikerjakan dengan tangan</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 class="sr-only" id="features-title">Keunggulan Cappa Shop</h2>
+        <div class="features-grid">
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><use href="#icon-diamond"></use></svg></span>
+            <h3>Katalog lengkap</h3>
+            <p>Foto, harga, ukuran, dan status stok selalu diperbarui. Anda melihat ketersediaan yang sama dengan yang kami lihat.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><use href="#icon-chat"></use></svg></span>
+            <h3>Pesan sekali jalan</h3>
+            <p>Keranjang dikirim ke WhatsApp dalam satu pesan rapi. Pembayaran dikonfirmasi langsung, tanpa aplikasi tambahan.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><use href="#icon-users"></use></svg></span>
+            <h3>Kemitraan</h3>
+            <p>Harga khusus untuk salon pengantin, toko kain, MUA, dan wedding organizer. Hubungi kami untuk katalog kemitraan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CATALOG ================= -->
+    <section class="catalog section" id="katalog" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Katalog</p>
+          <h2 id="catalog-title">Pilih ceppa dan selendang untuk hari bahagia</h2>
+          <p class="section-sub">Harga transparan dalam Rupiah. Stok diperbarui langsung oleh Cappa Shop.</p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="tabs" role="group" aria-label="Kategori produk" id="category-tabs">
+            <button class="tab is-active" type="button" data-category="semua" aria-pressed="true">Semua</button>
+            <button class="tab" type="button" data-category="ceppa" aria-pressed="false">Ceppa</button>
+            <button class="tab" type="button" data-category="selendang-pria" aria-pressed="false">Selendang Pria</button>
+            <button class="tab" type="button" data-category="selendang-wanita" aria-pressed="false">Selendang Wanita</button>
+          </div>
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#icon-search"></use></svg>
+            <label class="sr-only" for="search-input">Cari produk</label>
+            <input id="search-input" type="search" placeholder="Cari ceppa atau selendang…" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+
+        <p class="catalog-status" id="catalog-status" aria-live="polite"></p>
+
+        <div class="product-grid" id="product-grid"></div>
+
+        <div class="empty-state" id="catalog-empty" hidden>
+          <span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><use href="#icon-search"></use></svg></span>
+          <h3>Tidak ada produk yang cocok</h3>
+          <p id="catalog-empty-text">Coba kata kunci lain atau pilih kategori berbeda.</p>
+          <button class="btn btn-secondary" type="button" id="catalog-reset">Tampilkan semua produk</button>
+        </div>
+
+        <noscript>
+          <p class="noscript-note">Aktifkan JavaScript untuk melihat katalog, keranjang, dan pemesanan melalui WhatsApp.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="about section" id="tentang" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <article class="about-story">
+          <p class="eyebrow">Tentang Cappa Shop</p>
+          <h2 id="about-title">Dibuat untuk pengantin, dirawat dengan detail</h2>
+          <p>Cappa Shop berdiri sejak 2021 dan dikelola oleh Dwi Wahyuningsih. Kami merancang dan memilih ceppa serta selendang pengantin yang memadukan motif Bugis-Makassar dengan sentuhan modern.</p>
+          <p>Setiap produk dipilih agar nyaman dipakai seharian dan tetap terlihat baik di foto. Kami melayani pemesanan melalui WhatsApp, Facebook, dan Shopee dengan jam layanan yang fleksibel.</p>
+          <ul class="about-facts">
+            <li><span>Didirikan</span><strong>2021</strong></li>
+            <li><span>Pemilik</span><strong>Dwi Wahyuningsih</strong></li>
+            <li><span>Lokasi</span><strong>DKS</strong></li>
+            <li><span>Layanan</span><strong>Jam fleksibel</strong></li>
+          </ul>
+        </article>
+        <figure class="about-photo">
+          <img src="assets/img/blog/blog-1.jpg" alt="Hiasan pengantin emas tersusun di atas nampan dengan kain krem" width="800" height="450" loading="lazy">
+          <figcaption>Detail ceppa dan kain songket dari koleksi Cappa Shop.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= MICROBLOG ================= -->
+    <section class="blog section" id="kabar" aria-labelledby="blog-title">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow">Kabar terbaru</p>
+            <h2 id="blog-title">Cerita, restock, dan tips persiapan</h2>
+          </div>
+          <a class="text-link" id="blog-wa" href="#katalog">Tanya produk via WhatsApp <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+        </div>
+        <div class="post-grid" id="post-grid"></div>
+        <div class="empty-state" id="post-empty" hidden>
+          <span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><use href="#icon-image"></use></svg></span>
+          <h3>Belum ada kabar</h3>
+          <p>Update terbaru akan tampil di sini.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="testimonials section" aria-labelledby="testi-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Kata pelanggan</p>
+          <h2 id="testi-title">Dipercaya untuk hari yang penting</h2>
+          <p class="demo-note">Contoh testimoni untuk keperluan demonstrasi — bukan ulasan pelanggan terverifikasi.</p>
+        </div>
+        <div class="testi-grid">
+          <blockquote class="testi-card">
+            <p>“Pesanan ceppa tiba dua hari sebelum akad. Ukurannya pas dan pemesanan lewat WhatsApp sangat mudah, cukup satu pesan untuk semua item.”</p>
+            <footer>
+              <span class="avatar" aria-hidden="true">AR</span>
+              <span><strong>Andi Rahmat</strong><small>Mempelai pria, Makassar</small></span>
+            </footer>
+          </blockquote>
+          <blockquote class="testi-card">
+            <p>“Kami memesan untuk beberapa klien sekaligus. Harga kemitraan membantu margin salon tetap sehat, dan stok selalu jelas sebelum kami ambil.”</p>
+            <footer>
+              <span class="avatar" aria-hidden="true">NZ</span>
+              <span><strong>Nurhaliza</strong><small>Pemilik salon pengantin, DKS</small></span>
+            </footer>
+          </blockquote>
+          <blockquote class="testi-card">
+            <p>“Selendang wanitanya jatuhnya cantik di kamera. Saya bisa memilih model tanpa khawatir karena status stok selalu diperbarui.”</p>
+            <footer>
+              <span class="avatar" aria-hidden="true">SA</span>
+              <span><strong>Sitti Aisyah</strong><small>MUA, Gowa</small></span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA BAND ================= -->
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <div>
+          <h2 id="cta-title">Siap menyiapkan hari bahagia?</h2>
+          <p>Pilih produk di katalog, atau langsung tanyakan model dan ukuran yang tersedia.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-light" id="cta-wa" href="#katalog">Pesan via WhatsApp</a>
+          <a class="btn btn-outline-light" href="#katalog">Lihat Katalog</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#atas" aria-label="Cappa Shop — kembali ke atas">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24"><use href="#icon-diamond"></use></svg>
+          </span>
+          <span class="brand-text">Cappa <em>Shop</em></span>
+        </a>
+        <p>Perhiasan pengantin Bugis-Makassar. Ceppa dan selendang untuk mempelai, salon, toko kain, MUA, dan wedding organizer.</p>
+        <p class="footer-since">Sejak 2021 · DKS</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Navigasi footer">
+        <h3>Navigasi</h3>
+        <ul>
+          <li><a href="#katalog">Katalog</a></li>
+          <li><a href="#tentang">Tentang Cappa Shop</a></li>
+          <li><a href="#kabar">Kabar terbaru</a></li>
+          <li><a href="admin.html">Dasbor admin</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h3>Kontak</h3>
+        <ul class="footer-contact">
+          <li><span>WhatsApp</span> <a id="footer-wa" href="#katalog">Pesan sekarang</a></li>
+          <li><span>Facebook</span> <a id="footer-fb" href="https://www.facebook.com/cappashop" target="_blank" rel="noopener noreferrer">Cappa Shop</a></li>
+          <li><span>Shopee</span> <a id="footer-shopee" href="https://shopee.co.id/cappashop" target="_blank" rel="noopener noreferrer">cappashop</a></li>
+          <li><span>Lokasi</span> <span>DKS</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Cappa Shop. Seluruh hak cipta dilindungi.</p>
+      <p class="footer-note">Situs demonstrasi. Pembayaran dikonfirmasi melalui WhatsApp.</p>
+    </div>
+  </footer>
+
+  <!-- ================= PRODUCT DIALOG ================= -->
+  <dialog class="sheet" id="product-dialog" aria-labelledby="product-dialog-title">
+    <div class="sheet-inner" id="product-dialog-body"></div>
+  </dialog>
+
+  <!-- ================= CART DIALOG ================= -->
+  <dialog class="cart-sheet" id="cart-dialog" aria-labelledby="cart-title">
+    <div class="cart-shell">
+      <div class="cart-head">
+        <div>
+          <p class="eyebrow">Keranjang</p>
+          <h2 id="cart-title">Pesanan Anda</h2>
+        </div>
+        <button class="icon-button" id="cart-close" type="button" aria-label="Tutup keranjang">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-foot" id="cart-foot"></div>
+    </div>
+  </dialog>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <dialog class="lightbox" id="lightbox" aria-label="Perbesar foto produk">
+    <button class="icon-button lightbox-close" id="lightbox-close" type="button" aria-label="Tutup foto">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+    <img id="lightbox-img" src="" alt="">
+  </dialog>
+
+  <!-- ================= POST DIALOG ================= -->
+  <dialog class="sheet post-sheet" id="post-dialog" aria-labelledby="post-dialog-title">
+    <div class="sheet-inner" id="post-dialog-body"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Core app scripts (classic scripts work even when opened via file://) -->
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Three.js from CDN via import map (no npm, no build step).
+       WebGPURenderer uses WebGPU when available and falls back to WebGL2.
+       If the module cannot load (e.g. file://), the CSS ornament layer keeps
+       the page decorative and fully functional. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.webgpu.js"
+      }
+    }
+  </script>
+  <script type="module" src="js/motion.js"></script>
+</body>
+</html>

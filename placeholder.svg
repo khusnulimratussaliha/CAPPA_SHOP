@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="Foto belum tersedia">
+  <rect width="640" height="640" fill="#EADFCB"/>
+  <g fill="none" stroke="#B4522F" stroke-width="3" opacity="0.5">
+    <path d="M320 170 470 320 320 470 170 320Z"/>
+    <path d="M320 235 405 320 320 405 235 320Z"/>
+  </g>
+  <text x="320" y="540" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="24" fill="#0F1B36" opacity="0.7">Foto belum tersedia</text>
+</svg>
