@@ -97,7 +97,7 @@
       var done = function () { img.classList.add('is-loaded'); };
       var fail = function () {
         if (String(img.getAttribute('src')).indexOf('placeholder.svg') === -1) {
-          img.src = 'assets/img/placeholder.svg';
+          img.src = 'placeholder.svg';
         }
         done();
       };

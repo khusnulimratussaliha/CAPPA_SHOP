@@ -279,7 +279,7 @@
     if (els.pStock) els.pStock.value = '';
     if (els.pDesc) els.pDesc.value = '';
     if (els.pPhoto) els.pPhoto.value = '';
-    if (els.pPreview) els.pPreview.src = 'assets/img/placeholder.svg';
+    if (els.pPreview) els.pPreview.src = 'placeholder.svg';
     if (els.productFormTitle) els.productFormTitle.textContent = 'Tambah Produk';
   }
 
@@ -294,7 +294,7 @@
       els.pSizes.value = (product.sizes || []).join(', ');
       els.pStock.value = product.stock === null || product.stock === undefined ? '' : String(product.stock);
       els.pDesc.value = product.description || '';
-      els.pPreview.src = product.image || 'assets/img/placeholder.svg';
+      els.pPreview.src = product.image || 'placeholder.svg';
       els.productFormTitle.textContent = 'Ubah Produk';
     }
     showDialog(els.productDialog);
@@ -323,7 +323,7 @@
       sizes: sizes,
       stock: els.pStock.value,
       description: description,
-      image: state.productPhoto || 'assets/img/placeholder.svg'
+      image: state.productPhoto || 'placeholder.svg'
     };
 
     var id = els.productId.value;
@@ -348,7 +348,7 @@
     if (els.kExcerpt) els.kExcerpt.value = '';
     if (els.kContent) els.kContent.value = '';
     if (els.kPhoto) els.kPhoto.value = '';
-    if (els.kPreview) els.kPreview.src = 'assets/img/placeholder.svg';
+    if (els.kPreview) els.kPreview.src = 'placeholder.svg';
     if (els.postFormTitle) els.postFormTitle.textContent = 'Tambah Kabar';
   }
 
@@ -361,7 +361,7 @@
       els.kDate.value = post.date || U.todayISO();
       els.kExcerpt.value = post.excerpt || '';
       els.kContent.value = post.content || '';
-      els.kPreview.src = post.image || 'assets/img/placeholder.svg';
+      els.kPreview.src = post.image || 'placeholder.svg';
       els.postFormTitle.textContent = 'Ubah Kabar';
     }
     showDialog(els.postDialog);

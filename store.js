@@ -15,6 +15,12 @@
     return JSON.parse(JSON.stringify(value));
   }
 
+  function normalizeImagePath(src) {
+    return typeof src === 'string'
+      ? src.replace(/^assets\/img\/(?:products\/|blog\/)?/, '')
+      : src;
+  }
+
   function CappaStore() {
     this.persistent = true;
     this.storageError = '';
@@ -48,6 +54,9 @@
     if (!this._db) {
       this._db = clone(window.CAPPA_SEED);
       if (this.persistent) this._save();
+    } else {
+      this._db.products.forEach(function (p) { if (p && p.image) p.image = normalizeImagePath(p.image); });
+      this._db.posts.forEach(function (p) { if (p && p.image) p.image = normalizeImagePath(p.image); });
     }
 
     this._cart = [];
@@ -56,7 +65,10 @@
         var cartRaw = window.localStorage.getItem(CART_KEY);
         if (cartRaw) {
           var cart = JSON.parse(cartRaw);
-          if (Array.isArray(cart)) this._cart = cart;
+          if (Array.isArray(cart)) {
+            cart.forEach(function (item) { if (item && item.image) item.image = normalizeImagePath(item.image); });
+            this._cart = cart;
+          }
         }
       } catch (err) {
         this._cart = [];
@@ -118,7 +130,7 @@
       price: Math.max(0, Number(data.price) || 0),
       sizes: Array.isArray(data.sizes) ? data.sizes.filter(Boolean) : [],
       stock: U.normalizeStock(data.stock),
-      image: data.image || 'assets/img/placeholder.svg',
+      image: data.image || 'placeholder.svg',
       description: String(data.description || '').trim()
     };
     this._db.products.unshift(product);
