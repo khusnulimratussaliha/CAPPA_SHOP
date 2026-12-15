@@ -2,6 +2,15 @@
 
 Situs katalog dan pemesanan perhiasan pengantin Bugis-Makassar (ceppa dan selendang pengantin) berbasis web statis tanpa framework atau proses build.
 
+## Akses Demo Online (GitHub Pages)
+
+- **Halaman Publik (Katalog & Keranjang)**: https://khusnulimratussaliha.github.io/CAPPA_SHOP/
+- **Halaman Admin (Dasbor Demo)**: https://khusnulimratussaliha.github.io/CAPPA_SHOP/admin.html
+  - **Nama pengguna**: `admin`
+  - **Kata sandi**: `cappa2021`
+  - Dari halaman publik, tautan **Dasbor admin** juga tersedia di bagian **Footer** (kolom *Navigasi*).
+  - *Catatan*: Mode demonstrasi menggunakan `localStorage` browser masing-masing pengunjung, sehingga perubahan pada dasbor admin hanya berlaku di perangkat Anda dan tidak mengubah data untuk pengunjung lain.
+
 ## Fitur Utama
 
 - **Katalog Interaktif** ([index.html](index.html), [catalog.js](catalog.js)):
